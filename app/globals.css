@@ -1,0 +1,418 @@
+:root {
+  color-scheme: dark;
+  --ink: #0d121a;
+  --teal: #144d5a;
+  --line: #63aecb;
+  --cream: #fbf9ec;
+  --skin: #febf80;
+  --muted: #c3cfd4;
+
+  --glass: linear-gradient(
+    160deg,
+    rgb(99 174 203 / 0.16),
+    rgb(38 54 69 / 0.42) 45%
+  );
+  --edge: 1px solid rgb(99 174 203 / 0.28);
+  --raised:
+    inset 0 1px 0 rgb(251 249 236 / 0.14), 0 2px 4px rgb(3 6 10 / 0.35),
+    0 18px 40px -12px rgb(3 6 10 / 0.75);
+  --sunken:
+    inset 0 2px 6px rgb(3 6 10 / 0.55), 0 1px 0 rgb(251 249 236 / 0.07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background: var(--ink);
+  color: var(--muted);
+  font: 1.125rem/1.6 var(--font-body), sans-serif;
+}
+
+/* The logo's glow, fixed behind the page so the glass has something to blur. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(46rem 36rem at calc(50% + 19rem) 26%, var(--teal), transparent 70%),
+    radial-gradient(50rem 38rem at calc(50% - 24rem) 92%, rgb(20 77 90 / 0.6), transparent 70%);
+}
+
+h1,
+h2,
+h3,
+.wordmark {
+  color: var(--cream);
+  font-family: var(--font-display), serif;
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-top: 3rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 2px solid rgb(99 174 203 / 0.4);
+}
+
+a {
+  color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--cream);
+}
+
+:focus-visible {
+  outline: 3px solid var(--skin);
+  outline-offset: 4px;
+}
+
+/* One click selects the whole command. */
+code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  border: var(--edge);
+  background: rgb(13 18 26 / 0.65);
+  box-shadow: var(--sunken);
+  color: var(--cream);
+  font: 0.9375rem/1.5 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.claim::after {
+  content: "*" / "";
+  color: var(--skin);
+}
+
+.note {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--skin);
+}
+
+.note::before {
+  content: "*" / "";
+  position: absolute;
+  left: 0;
+}
+
+.bar,
+.tools li {
+  border: var(--edge);
+  background: var(--glass);
+  box-shadow: var(--raised);
+}
+
+/* Only the header blurs. Chrome once left blurred panels blank until a reload,
+   and the panels have nothing but a smooth glow behind them. */
+.bar {
+  backdrop-filter: blur(18px) saturate(1.5);
+  position: sticky;
+  top: 0.75rem;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: 0.75rem 2rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+  border-radius: 1.25rem;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: var(--edge);
+  border-radius: 0.75rem;
+  background: rgb(99 174 203 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgb(251 249 236 / 0.2),
+    0 4px 10px rgb(3 6 10 / 0.4);
+  color: var(--cream);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.button:active {
+  box-shadow: var(--sunken);
+}
+
+.button svg {
+  width: 1.25rem;
+  fill: currentColor;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero .note {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.hero .intro {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+}
+
+.hero .step {
+  margin: 2rem 0 0.6rem;
+}
+
+/* Lighten lets the page's glow through the logo's own dark background. */
+.hero img {
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(closest-side, #000 85%, transparent);
+  mix-blend-mode: lighten;
+}
+
+.tools {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+}
+
+.tools h3 span {
+  display: block;
+  margin-top: 0.4rem;
+  font: 1.125rem/1.4 var(--font-body), sans-serif;
+}
+
+.tools h3 + p {
+  margin-block: 0.6rem 1.1rem;
+  max-width: 62ch;
+}
+
+.tools .note {
+  padding: 1.1rem 1.25rem 1.1rem 2.35rem;
+  border-radius: 0.9rem;
+  background: rgb(13 18 26 / 0.45);
+  box-shadow: var(--sunken);
+}
+
+.tools .note::before {
+  left: 1.25rem;
+}
+
+/* The logo's frame: an outline with a gap at the top for the asterisk. */
+.wiki {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem clamp(2rem, 5vw, 4rem);
+  margin-top: 7rem;
+  padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3.5rem)
+    clamp(2rem, 5vw, 3.5rem);
+  border-radius: 3rem;
+  background: radial-gradient(closest-side, rgb(20 77 90 / 0.75), transparent);
+}
+
+.wiki::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--line);
+  border-radius: inherit;
+  pointer-events: none;
+  mask:
+    linear-gradient(#000 0 0) left / calc(50% - 3.5rem) 100% no-repeat,
+    linear-gradient(#000 0 0) right / calc(50% - 3.5rem) 100% no-repeat,
+    linear-gradient(#000 0 0) bottom / 100% 50% no-repeat;
+}
+
+.wiki > svg {
+  position: absolute;
+  top: -2rem;
+  left: calc(50% - 2rem);
+  width: 4rem;
+  fill: var(--cream);
+}
+
+.wiki h2,
+.wiki h3 {
+  margin: 0 0 1rem;
+}
+
+.wiki h3 {
+  font-size: 1.25rem;
+}
+
+.wiki .button {
+  margin-block: 1.5rem;
+}
+
+.wiki ul {
+  padding: 0;
+  list-style: none;
+}
+
+.wiki li + li {
+  margin-top: 0.35rem;
+}
+
+.wiki .add {
+  grid-column: 1 / -1;
+}
+
+.wiki code {
+  margin-top: 1rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 2.5rem 3rem;
+  font-size: 1rem;
+}
+
+.missing {
+  padding-block: 20vh;
+}
+
+.missing p {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 60rem) {
+  .hero,
+  .tools li,
+  .wiki {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    gap: 0;
+  }
+
+  .hero img {
+    order: -1;
+    max-width: 22rem;
+  }
+
+  h2 {
+    margin-top: 6rem;
+  }
+
+  .wiki .note {
+    padding-left: 0;
+  }
+
+  main,
+  footer {
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .hero img,
+  .hero .intro,
+  code,
+  .tools h3 + p {
+    margin-inline: auto;
+  }
+
+  .hero .note {
+    padding-left: 0;
+  }
+
+  .tools .note {
+    padding-inline: 1.25rem;
+  }
+
+  .note::before {
+    content: "* " / "";
+    position: static;
+  }
+
+  footer {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar,
+  .tools li {
+    background: #172430;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 26rem) {
+  .wordmark {
+    gap: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .button {
+    padding-inline: 0.7rem;
+  }
+}
