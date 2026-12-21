@@ -113,7 +113,7 @@ export default function Home() {
             alt="A cartoon hand in a suit sleeve with its fingers crossed, under an asterisk"
             width={1024}
             height={1024}
-            sizes="(max-width: 60rem) 22rem, 36rem"
+            sizes="(max-width: 60rem) 22rem, 34rem"
             preload
           />
         </section>

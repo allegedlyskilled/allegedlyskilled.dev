@@ -45,7 +45,7 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(46rem 36rem at calc(50% + 19rem) 26%, var(--teal), transparent 70%),
+    radial-gradient(46rem 36rem at calc(50% + 22.5rem) 26%, var(--teal), transparent 70%),
     radial-gradient(50rem 38rem at calc(50% - 24rem) 92%, rgb(20 77 90 / 0.6), transparent 70%);
 }
 
@@ -209,9 +209,9 @@ code {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.7fr 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
 
 .hero .note {
@@ -220,20 +220,21 @@ code {
 
 .hero .intro {
   margin-top: 1rem;
-  max-width: 34rem;
+  max-width: 40rem;
 }
 
 .hero .step {
   margin: 1.5rem 0 0.6rem;
 }
 
-/* Lighten lets the page's glow through the logo's own dark background. */
+/* Lighten lets the page's glow through the logo's own dark background. The
+   drawing has wide empty edges: cover crops the sides, the margins the rest. */
 .hero img {
   width: 100%;
-  max-width: 27rem;
-  height: auto;
-  margin-inline: auto;
-  mask-image: radial-gradient(closest-side, #000 85%, transparent);
+  height: min(34rem, 45vw);
+  margin-block: -4rem;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
   mix-blend-mode: lighten;
 }
 
@@ -370,6 +371,8 @@ footer {
   .hero img {
     order: -1;
     max-width: min(22rem, 50vw);
+    height: auto;
+    margin-block: -1.5rem -0.5rem;
   }
 
   h2 {
