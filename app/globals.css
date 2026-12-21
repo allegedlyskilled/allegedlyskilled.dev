@@ -272,15 +272,10 @@ code {
 }
 
 .tools .note {
-  margin-top: 1.25rem;
-  padding: 0.9rem 1.25rem 0.9rem 2.35rem;
-  border-radius: 0.9rem;
-  background: rgb(13 18 26 / 0.45);
-  box-shadow: var(--sunken);
-}
-
-.tools .note::before {
-  left: 1.25rem;
+  margin-top: 1rem;
+  padding-left: 0.8rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 /* The logo's frame: an outline with a gap at the top for the asterisk. */
@@ -413,7 +408,7 @@ footer {
   }
 
   .tools .note {
-    padding-inline: 1.25rem;
+    padding-left: 0;
   }
 
   .note::before {
