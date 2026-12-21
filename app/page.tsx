@@ -55,6 +55,12 @@ function ToolList({ tools }: { tools: typeof plugins }) {
         <li key={tool.name} id={tool.name}>
           <div>
             <h3>
+              <Image
+                src={`/icons/${tool.name}.svg`}
+                alt=""
+                width={56}
+                height={56}
+              />
               <a href={`${github}/${tool.name}`}>{tool.name}</a>{" "}
               <span>{tool.tagline}</span>
             </h3>

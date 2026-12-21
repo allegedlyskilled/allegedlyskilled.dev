@@ -1,4 +1,4 @@
-# allegedlyskilled.dev
+# <img src="public/icons/allegedlyskilled.dev.svg" alt="" width="48" align="absmiddle"> allegedlyskilled.dev
 
 The site for the [allegedlyskilled](https://github.com/allegedlyskilled) plugins and skills. One Next.js page.
 
