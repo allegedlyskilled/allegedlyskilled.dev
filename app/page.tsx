@@ -104,6 +104,9 @@ export default function Home() {
             </p>
             <p className="step">Add the marketplace once in Claude Code:</p>
             <code>/plugin marketplace add allegedlyskilled/marketplace</code>
+            <a className="button primary" href="#plugins">
+              Install a plugin
+            </a>
           </div>
           <Image
             src="/logo.png"

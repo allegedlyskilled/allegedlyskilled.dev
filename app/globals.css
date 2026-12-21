@@ -190,6 +190,19 @@ code {
   box-shadow: var(--sunken);
 }
 
+.primary {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--skin);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.primary:hover {
+  background: var(--cream);
+}
+
 .button svg {
   width: 1.25rem;
   fill: currentColor;
@@ -356,7 +369,7 @@ footer {
 
   .hero img {
     order: -1;
-    max-width: 22rem;
+    max-width: min(22rem, 50vw);
   }
 
   h2 {
