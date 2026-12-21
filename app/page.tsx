@@ -53,21 +53,21 @@ function ToolList({ tools }: { tools: typeof plugins }) {
     <ul className="tools">
       {tools.map((tool) => (
         <li key={tool.name} id={tool.name}>
+          <Image
+            src={`/icons/${tool.name}.svg`}
+            alt=""
+            width={192}
+            height={192}
+          />
           <div>
             <h3>
-              <Image
-                src={`/icons/${tool.name}.svg`}
-                alt=""
-                width={56}
-                height={56}
-              />
               <a href={`${github}/${tool.name}`}>{tool.name}</a>{" "}
               <span>{tool.tagline}</span>
             </h3>
             <p className="claim">{tool.claim}</p>
             <code>{tool.install}</code>
+            <p className="note">{tool.finePrint}</p>
           </div>
-          <p className="note">{tool.finePrint}</p>
         </li>
       ))}
     </ul>
